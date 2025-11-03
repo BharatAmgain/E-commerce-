@@ -1,0 +1,316 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="gradient-bg text-white">
+    <div class="max-w-7xl mx-auto px-4 py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-5xl lg:text-6xl font-bold mb-6">
+                    Step Into <span class="text-yellow-300">Style</span>
+                </h1>
+                <p class="text-xl mb-8 text-purple-100">
+                    Discover our exclusive collection of premium footwear designed for comfort, style, and performance.
+                    From casual sneakers to formal shoes, we have something for every occasion.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="{% url 'product_list' %}"
+                       class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold hover-lift hover:bg-gray-100">
+                        Shop Now
+                    </a>
+                    <a href="{% url 'collections' %}"
+                       class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover-lift hover:bg-white hover:text-purple-600">
+                        Explore Collections
+                    </a>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="relative z-10">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2012&q=80"
+                         alt="Premium Shoes" class="rounded-2xl shadow-2xl">
+                </div>
+                <div class="absolute -bottom-6 -left-6 w-full h-full bg-yellow-400 rounded-2xl z-0"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shipping-fast text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Free Shipping</h3>
+                <p class="text-gray-600">Free shipping on all orders over $100</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shield-alt text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Secure Payment</h3>
+                <p class="text-gray-600">100% secure payment processing</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-undo-alt text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Easy Returns</h3>
+                <p class="text-gray-600">30-day hassle-free returns</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Featured Products</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Handpicked selection of our most popular and trending
+                footwear</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Product Card 1 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden product-card">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                         alt="Nike Air Max" class="w-full h-64 object-cover">
+                    <div class="absolute top-4 right-4">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            -20%
+                        </span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Nike Air Max 270</h3>
+                    <p class="text-gray-600 text-sm mb-4">Men's Running Shoes</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-lg font-bold text-gray-900">$129.99</span>
+                            <span class="text-sm text-gray-500 line-through">$159.99</span>
+                        </div>
+                        <button class="bg-purple-600 text-white p-2 rounded-full hover:bg-purple-700 transition-colors">
+                            <i class="fas fa-shopping-bag"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden product-card">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1542280756-74b2f55e73ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                         alt="Adidas Ultraboost" class="w-full h-64 object-cover">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Adidas Ultraboost 22</h3>
+                    <p class="text-gray-600 text-sm mb-4">Women's Running Shoes</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-gray-900">$179.99</span>
+                        <button class="bg-purple-600 text-white p-2 rounded-full hover:bg-purple-700 transition-colors">
+                            <i class="fas fa-shopping-bag"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden product-card">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                         alt="Classic Leather Shoes" class="w-full h-64 object-cover">
+                    <div class="absolute top-4 right-4">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            New
+                        </span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Classic Leather Oxford</h3>
+                    <p class="text-gray-600 text-sm mb-4">Men's Formal Shoes</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-gray-900">$199.99</span>
+                        <button class="bg-purple-600 text-white p-2 rounded-full hover:bg-purple-700 transition-colors">
+                            <i class="fas fa-shopping-bag"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden product-card">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                         alt="Converse Chuck Taylor" class="w-full h-64 object-cover">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Converse Chuck Taylor</h3>
+                    <p class="text-gray-600 text-sm mb-4">Unisex Casual Sneakers</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-gray-900">$65.99</span>
+                        <button class="bg-purple-600 text-white p-2 rounded-full hover:bg-purple-700 transition-colors">
+                            <i class="fas fa-shopping-bag"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="{% url 'product_list' %}"
+               class="bg-gradient-to-r from-purple-500 to-purple-600 text-white px-8 py-3 rounded-full font-semibold hover-lift inline-block">
+                View All Products
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Shop by Category</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Find the perfect shoes for your style and needs</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Men's Shoes -->
+            <div class="relative group overflow-hidden rounded-2xl">
+                <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                     alt="Men's Shoes"
+                     class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h3 class="text-2xl font-bold mb-2">Men's Collection</h3>
+                        <p class="mb-4">Stylish and comfortable footwear</p>
+                        <a href="#"
+                           class="border-2 border-white text-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-gray-900 transition-colors">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Women's Shoes -->
+            <div class="relative group overflow-hidden rounded-2xl">
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                     alt="Women's Shoes"
+                     class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h3 class="text-2xl font-bold mb-2">Women's Collection</h3>
+                        <p class="mb-4">Elegant and trendy designs</p>
+                        <a href="#"
+                           class="border-2 border-white text-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-gray-900 transition-colors">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sports Shoes -->
+            <div class="relative group overflow-hidden rounded-2xl">
+                <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                     alt="Sports Shoes"
+                     class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h3 class="text-2xl font-bold mb-2">Sports & Fitness</h3>
+                        <p class="mb-4">Performance and comfort combined</p>
+                        <a href="#"
+                           class="border-2 border-white text-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-gray-900 transition-colors">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-16 bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">What Our Customers Say</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Don't just take our word for it - hear from our satisfied
+                customers</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Testimonial 1 -->
+            <div class="bg-gray-800 rounded-2xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
+                        JS
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">Bharat Amgain</h4>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-300">
+                    "The quality of these shoes is outstanding! I've been wearing them for months and they still look
+                    brand new. Highly recommended!"
+                </p>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="bg-gray-800 rounded-2xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
+                        SJ
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">Ashish Lamichhane</h4>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-300">
+                    "Amazing comfort and style! The shipping was fast and the customer service was excellent. Will
+                    definitely shop here again."
+                </p>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="bg-gray-800 rounded-2xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-semibold mr-4">
+                        MB
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">Kushal Shrestha</h4>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-300">
+                    "Great selection of brands and styles. The size guide was accurate and the return process was
+                    hassle-free. Very satisfied!"
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

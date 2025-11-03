@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoleVista - Premium Footwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+
+        .logo-text {
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.8rem;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        /* Dropdown styles */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- Navigation -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <a href="{% url 'home' %}" class="logo-text">
+                    <i class="fas fa-shoe-prints mr-2"></i>SoleVista
+                </a>
+            </div>
+
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-purple-600 font-medium">Home</a>
+                <a href="{% url 'shop' %}" class="text-gray-700 hover:text-purple-600 font-medium">Shop</a>
+                <a href="{% url 'collections' %}"
+                   class="text-gray-700 hover:text-purple-600 font-medium">Collections</a>
+                <a href="{% url 'about' %}" class="text-gray-700 hover:text-purple-600 font-medium">About</a>
+                <a href="{% url 'contact' %}" class="text-gray-700 hover:text-purple-600 font-medium">Contact</a>
+            </div>
+
+            <!-- Right Menu -->
+            <div class="flex items-center space-x-4">
+                <!-- Search -->
+                <div class="hidden md:block">
+                    <div class="relative">
+                        <input type="text" placeholder="Search..."
+                               class="w-64 px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        <button class="absolute right-3 top-2 text-gray-400 hover:text-purple-600">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cart -->
+                <a href="{% url 'cart_detail' %}" class="relative text-gray-700 hover:text-purple-600">
+                    <i class="fas fa-shopping-bag text-xl"></i>
+                    {% if cart_count > 0 %}
+                    <span class="absolute -top-2 -right-2 bg-purple-600 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">
+                            {{ cart_count }}
+                        </span>
+                    {% endif %}
+                </a>
+
+                <!-- User Account -->
+                {% if user.is_authenticated %}
+                <div class="flex items-center space-x-3">
+                    <!-- Direct Logout Arrow Button -->
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="flex items-center space-x-2 text-gray-700 hover:text-red-600 transition-colors group"
+                                title="Logout">
+                            <div class="w-8 h-8 bg-gradient-to-r from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold group-hover:from-red-400 group-hover:to-red-600 transition-colors">
+                                {{ user.username|first|upper }}
+                            </div>
+                            <i class="fas fa-right-from-bracket text-lg hover:text-red-600 transition-colors"></i>
+                        </button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="flex items-center space-x-4">
+                    <a href="{% url 'login' %}"
+                       class="text-gray-700 hover:text-purple-600 font-medium transition-colors">Login</a>
+                    <a href="{% url 'register' %}"
+                       class="bg-gradient-to-r from-purple-500 to-purple-600 text-white px-6 py-2 rounded-full hover-lift font-medium">
+                        Sign Up
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Company Info -->
+            <div>
+                <div class="logo-text text-white mb-4">
+                    <i class="fas fa-shoe-prints mr-2"></i>SoleVista
+                </div>
+                <p class="text-gray-400 mb-4">
+                    Premium footwear for every step of your journey. Quality, comfort, and style in every pair.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-pinterest"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="{% url 'home' %}" class="text-gray-400 hover:text-white">Home</a></li>
+                    <li><a href="{% url 'product_list' %}" class="text-gray-400 hover:text-white">Shop</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Collections</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Customer Service -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Customer Service</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Shipping Info</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Returns</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Size Guide</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">FAQs</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+                <p class="text-gray-400 mb-4">Subscribe to get updates on new arrivals and special offers.</p>
+                <div class="flex">
+                    <input type="email" placeholder="Your email"
+                           class="flex-1 px-4 py-2 rounded-l-lg text-gray-900 focus:outline-none">
+                    <button class="bg-purple-600 px-4 py-2 rounded-r-lg hover:bg-purple-700 transition-colors">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2025 SoleVista. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

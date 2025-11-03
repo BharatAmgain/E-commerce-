@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- Sidebar -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <div class="text-center mb-6">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold text-2xl mx-auto mb-4">
+                        {{ user.username|first|upper }}
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-900">{{ user.username }}</h2>
+                    <p class="text-gray-600">{{ user.email }}</p>
+                </div>
+                
+                <nav class="space-y-2">
+                    <a href="{% url 'profile' %}" class="flex items-center space-x-3 px-4 py-3 bg-purple-50 text-purple-600 rounded-lg font-medium">
+                        <i class="fas fa-user w-5"></i>
+                        <span>Profile Information</span>
+                    </a>
+                    <a href="{% url 'order_list' %}" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg font-medium">
+                        <i class="fas fa-shopping-bag w-5"></i>
+                        <span>My Orders</span>
+                    </a>
+                    <a href="{% url 'add_address' %}" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg font-medium">
+                        <i class="fas fa-map-marker-alt w-5"></i>
+                        <span>Address Book</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg font-medium">
+                        <i class="fas fa-heart w-5"></i>
+                        <span>Wishlist</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="lg:col-span-3">
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h1 class="text-2xl font-bold text-gray-900 mb-6">Profile Information</h1>
+                
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    
+                    <div class="mt-6">
+                        <button type="submit" class="bg-gradient-to-r from-purple-500 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-600 hover:to-purple-700 transition-all duration-200">
+                            Update Profile
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Addresses Section -->
+                <div class="mt-12">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Saved Addresses</h2>
+                        <a href="{% url 'add_address' %}" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                            Add New Address
+                        </a>
+                    </div>
+                    
+                    {% if addresses %}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {% for address in addresses %}
+                        <div class="border border-gray-200 rounded-lg p-6 hover:border-purple-300 transition-colors">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-semibold text-gray-900">{{ address.full_name }}</h3>
+                                {% if address.is_default %}
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Default</span>
+                                {% endif %}
+                            </div>
+                            <p class="text-gray-600 mb-2">{{ address.address_line_1 }}</p>
+                            {% if address.address_line_2 %}
+                            <p class="text-gray-600 mb-2">{{ address.address_line_2 }}</p>
+                            {% endif %}
+                            <p class="text-gray-600">{{ address.city }}, {{ address.state }} {{ address.postal_code }}</p>
+                            <p class="text-gray-600">{{ address.country }}</p>
+                            <p class="text-gray-600 mt-2">{{ address.phone }}</p>
+                            <div class="mt-4 flex space-x-3">
+                                <button class="text-purple-600 hover:text-purple-700 text-sm font-medium">Edit</button>
+                                <button class="text-red-600 hover:text-red-700 text-sm font-medium">Delete</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-8">
+                        <i class="fas fa-map-marker-alt text-gray-300 text-4xl mb-4"></i>
+                        <p class="text-gray-500">No addresses saved yet.</p>
+                        <a href="{% url 'add_address' %}" class="text-purple-600 hover:text-purple-700 font-medium">Add your first address</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

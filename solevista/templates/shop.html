@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="gradient-bg text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-5xl lg:text-6xl font-bold mb-6">Shop All Products</h1>
+        <p class="text-xl mb-8 text-purple-100 max-w-3xl mx-auto">
+            Discover our complete collection of premium footwear. From running shoes to formal wear, 
+            find the perfect pair for every occasion.
+        </p>
+        <a href="{% url 'product_list' %}" class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold hover-lift hover:bg-gray-100 inline-block">
+            Browse All Products
+        </a>
+    </div>
+</section>
+
+<!-- Categories Grid -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Shop by Category</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Find exactly what you're looking for in our organized categories</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Running Shoes -->
+            <div class="relative group overflow-hidden rounded-2xl">
+                <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Running Shoes" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h3 class="text-2xl font-bold mb-2">Running Shoes</h3>
+                        <p class="mb-4">Performance footwear for athletes</p>
+                        <a href="{% url 'product_list' %}?category=running-shoes" class="border-2 border-white text-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-gray-900 transition-colors">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Casual Sneakers -->
+            <div class="relative group overflow-hidden rounded-2xl">
+                <img src="https://images.unsplash.com/photo-1542292566-6c4b3b8c1c8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Casual Sneakers" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h3 class="text-2xl font-bold mb-2">Casual Sneakers</h3>
+                        <p class="mb-4">Everyday comfort and style</p>
+                        <a href="{% url 'product_list' %}?category=casual-sneakers" class="border-2 border-white text-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-gray-900 transition-colors">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formal Shoes -->
+            <div class="relative group overflow-hidden rounded-2xl">
+                <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Formal Shoes" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h3 class="text-2xl font-bold mb-2">Formal Shoes</h3>
+                        <p class="mb-4">Elegant footwear for special occasions</p>
+                        <a href="{% url 'product_list' %}?category=formal-shoes" class="border-2 border-white text-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-gray-900 transition-colors">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Categories -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+            <a href="{% url 'product_list' %}?category=boots" class="bg-gray-50 rounded-2xl p-6 text-center hover:bg-purple-50 transition-colors group">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition-colors">
+                    <i class="fas fa-boot text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Boots</h3>
+                <p class="text-gray-600 text-sm">Durable and stylish</p>
+            </a>
+
+            <a href="{% url 'product_list' %}?category=sandals-slides" class="bg-gray-50 rounded-2xl p-6 text-center hover:bg-purple-50 transition-colors group">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition-colors">
+                    <i class="fas fa-sandals text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Sandals & Slides</h3>
+                <p class="text-gray-600 text-sm">Comfortable casual wear</p>
+            </a>
+
+            <a href="{% url 'product_list' %}?category=training-shoes" class="bg-gray-50 rounded-2xl p-6 text-center hover:bg-purple-50 transition-colors group">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition-colors">
+                    <i class="fas fa-dumbbell text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Training Shoes</h3>
+                <p class="text-gray-600 text-sm">Gym and workout footwear</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Brands -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Shop by Brand</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Discover footwear from the world's leading brands</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+            <!-- Nike -->
+            <a href="{% url 'product_list' %}?brand=nike" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-purple-400 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-purple-500 group-hover:to-purple-700 transition-colors">
+                    N
+                </div>
+                <h3 class="font-semibold text-gray-900">Nike</h3>
+            </a>
+
+            <!-- Adidas -->
+            <a href="{% url 'product_list' %}?brand=adidas" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-blue-500 group-hover:to-blue-700 transition-colors">
+                    A
+                </div>
+                <h3 class="font-semibold text-gray-900">Adidas</h3>
+            </a>
+
+            <!-- Puma -->
+            <a href="{% url 'product_list' %}?brand=puma" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-red-400 to-red-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-red-500 group-hover:to-red-700 transition-colors">
+                    P
+                </div>
+                <h3 class="font-semibold text-gray-900">Puma</h3>
+            </a>
+
+            <!-- New Balance -->
+            <a href="{% url 'product_list' %}?brand=new-balance" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-gray-400 to-gray-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-gray-500 group-hover:to-gray-700 transition-colors">
+                    NB
+                </div>
+                <h3 class="font-semibold text-gray-900">New Balance</h3>
+            </a>
+
+            <!-- Converse -->
+            <a href="{% url 'product_list' %}?brand=converse" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-black to-gray-700 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-gray-800 group-hover:to-black transition-colors">
+                    C
+                </div>
+                <h3 class="font-semibold text-gray-900">Converse</h3>
+            </a>
+
+            <!-- Vans -->
+            <a href="{% url 'product_list' %}?brand=vans" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-blue-400 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-blue-500 group-hover:to-indigo-700 transition-colors">
+                    V
+                </div>
+                <h3 class="font-semibold text-gray-900">Vans</h3>
+            </a>
+        </div>
+
+        <!-- Additional Brands Row -->
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mt-8">
+            <!-- Reebok -->
+            <a href="{% url 'product_list' %}?brand=reebok" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-red-400 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-red-500 group-hover:to-red-600 transition-colors">
+                    R
+                </div>
+                <h3 class="font-semibold text-gray-900">Reebok</h3>
+            </a>
+
+            <!-- Under Armour -->
+            <a href="{% url 'product_list' %}?brand=under-armour" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-gray-700 to-black rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-gray-800 group-hover:to-black transition-colors">
+                    UA
+                </div>
+                <h3 class="font-semibold text-gray-900">Under Armour</h3>
+            </a>
+
+            <!-- ASICS -->
+            <a href="{% url 'product_list' %}?brand=asics" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-blue-600 group-hover:to-indigo-700 transition-colors">
+                    A
+                </div>
+                <h3 class="font-semibold text-gray-900">ASICS</h3>
+            </a>
+
+            <!-- Jordan -->
+            <a href="{% url 'product_list' %}?brand=jordan" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-red-500 to-black rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-red-600 group-hover:to-black transition-colors">
+                    J
+                </div>
+                <h3 class="font-semibold text-gray-900">Jordan</h3>
+            </a>
+
+            <!-- Timberland -->
+            <a href="{% url 'product_list' %}?brand=timberland" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-yellow-600 to-yellow-700 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-yellow-700 group-hover:to-yellow-800 transition-colors">
+                    T
+                </div>
+                <h3 class="font-semibold text-gray-900">Timberland</h3>
+            </a>
+
+            <!-- Skechers -->
+            <a href="{% url 'product_list' %}?brand=skechers" class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow group">
+                <div class="w-20 h-20 bg-gradient-to-r from-gray-500 to-gray-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl group-hover:from-gray-600 group-hover:to-gray-700 transition-colors">
+                    S
+                </div>
+                <h3 class="font-semibold text-gray-900">Skechers</h3>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-16 bg-gradient-to-r from-purple-500 to-purple-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">Ready to Find Your Perfect Pair?</h2>
+        <p class="text-xl mb-8 text-purple-100 max-w-2xl mx-auto">
+            Browse our complete collection of premium footwear from top brands worldwide.
+        </p>
+        <a href="{% url 'product_list' %}" class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold hover-lift hover:bg-gray-100 inline-block">
+            View All Products
+        </a>
+    </div>
+</section>
+{% endblock %}

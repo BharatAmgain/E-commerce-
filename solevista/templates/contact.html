@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="gradient-bg text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-5xl lg:text-6xl font-bold mb-6">Get In Touch</h1>
+        <p class="text-xl mb-8 text-purple-100 max-w-3xl mx-auto">
+            We're here to help! Contact us for any questions about our products, orders, or services.
+        </p>
+    </div>
+</section>
+
+<!-- Contact Information -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Contact Info -->
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Contact Information</h2>
+                <p class="text-gray-600 mb-8">
+                    Reach out to us through any of the following channels. Our team is available 
+                    to assist you with any questions or concerns.
+                </p>
+
+                <div class="space-y-6">
+                    <!-- Phone -->
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-phone text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-lg">Phone Number</h3>
+                            <p class="text-gray-600">+977 9866399895</p>
+                            <p class="text-gray-500 text-sm">Available 9 AM - 7 PM, Sunday - Friday</p>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-envelope text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-lg">Email Address</h3>
+                            <p class="text-gray-600">support@solevista.com</p>
+                            <p class="text-gray-500 text-sm">We respond within 24 hours</p>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-purple-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-lg">Store Location</h3>
+                            <p class="text-gray-600">SoleVista Footwear</p>
+                            <p class="text-gray-600">Durbar Marg, Kathmandu 44600</p>
+                            <p class="text-gray-600">Nepal</p>
+                            <p class="text-gray-500 text-sm">Visit our flagship store in central Kathmandu</p>
+                        </div>
+                    </div>
+
+                    <!-- Business Hours -->
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-clock text-orange-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-lg">Business Hours</h3>
+                            <div class="text-gray-600 space-y-1">
+                                <p>Sunday - Friday: 9:00 AM - 7:00 PM</p>
+                                <p>Saturday: 10:00 AM - 5:00 PM</p>
+                            </div>
+                            <p class="text-gray-500 text-sm">Closed on public holidays</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="mt-8">
+                    <h3 class="font-semibold text-gray-900 text-lg mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-blue-100 hover:text-blue-600 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-pink-100 hover:text-pink-600 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-blue-100 hover:text-blue-400 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-red-100 hover:text-red-600 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-gray-50 rounded-2xl p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Send Us a Message</h2>
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                            <input type="text" id="first-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Your first name">
+                        </div>
+                        <div>
+                            <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                            <input type="text" id="last-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Your last name">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="your.email@example.com">
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="+977 9866399895">
+                    </div>
+
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                        <select id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="">Select a subject</option>
+                            <option value="product">Product Inquiry</option>
+                            <option value="order">Order Support</option>
+                            <option value="shipping">Shipping Information</option>
+                            <option value="return">Returns & Exchanges</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                        <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white py-4 px-6 rounded-lg font-semibold hover:from-purple-600 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all duration-200">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Store Location Map -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Visit Our Store</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Come experience our products in person at our flagship store in Kathmandu</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3">
+                <!-- Store Info -->
+                <div class="p-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">SoleVista Flagship Store</h3>
+                    <div class="space-y-3 text-gray-600">
+                        <p class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-purple-600 mr-3 w-5"></i>
+                            Durbar Marg, Kathmandu 44600, Nepal
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone text-purple-600 mr-3 w-5"></i>
+                            +977 9866399895
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope text-purple-600 mr-3 w-5"></i>
+                            store@solevista.com
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-clock text-purple-600 mr-3 w-5"></i>
+                            Sun-Fri: 9AM-7PM, Sat: 10AM-5PM
+                        </p>
+                    </div>
+
+                    <div class="mt-6">
+                        <h4 class="font-semibold text-gray-900 mb-3">Store Features</h4>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                Free parking available
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                Wheelchair accessible
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                Professional fitting service
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                Extended return policy in-store
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Map Placeholder -->
+                <div class="lg:col-span-2 bg-gray-200 flex items-center justify-center min-h-96">
+                    <div class="text-center">
+                        <i class="fas fa-map-marked-alt text-gray-400 text-6xl mb-4"></i>
+                        <p class="text-gray-600 font-semibold">Store Location Map</p>
+                        <p class="text-gray-500 text-sm">Durbar Marg, Kathmandu, Nepal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+            <p class="text-gray-600">Quick answers to common questions</p>
+        </div>
+
+        <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6">
+                <h3 class="font-semibold text-gray-900 text-lg mb-2">Do you offer international shipping?</h3>
+                <p class="text-gray-600">Yes, we ship worldwide! Shipping costs and delivery times vary by location. Contact us for specific international shipping rates.</p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6">
+                <h3 class="font-semibold text-gray-900 text-lg mb-2">What is your return policy?</h3>
+                <p class="text-gray-600">We offer a 30-day return policy for unworn items in original packaging. Returns are free for customers in Nepal.</p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6">
+                <h3 class="font-semibold text-gray-900 text-lg mb-2">How can I track my order?</h3>
+                <p class="text-gray-600">Once your order ships, you'll receive a tracking number via email. You can also track your order from your account dashboard.</p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6">
+                <h3 class="font-semibold text-gray-900 text-lg mb-2">Do you have physical stores?</h3>
+                <p class="text-gray-600">Yes! Visit our flagship store at Durbar Marg, Kathmandu. We're open Sunday through Friday, 9 AM to 7 PM.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
